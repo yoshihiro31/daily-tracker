@@ -20,28 +20,13 @@
 
 このアプリはサーバー不要のHTML/CSS/JavaScriptのみで作られていますが、**ホーム画面への追加やオフライン起動（Service Worker）を正しく動かすには、HTTPS（または `localhost`）経由でアクセスする必要があります**。以下のいずれかの方法でスマホからアクセスしてください。
 
-### 方法A：無料の静的ホスティングサービスに公開する（推奨）
+### 無料の静的ホスティングサービス
 
 1. このフォルダ一式（`index.html`、`style.css`、`app.js`、`manifest.json`、`service-worker.js`、`icons/`）を GitHub リポジトリにアップロードする
 2. [GitHub Pages](https://pages.github.com/) や [Netlify](https://www.netlify.com/)、[Vercel](https://vercel.com/) などの無料ホスティングサービスでそのリポジトリを公開する
 3. 発行されたHTTPS URL（例：`https://ユーザー名.github.io/リポジトリ名/`）にスマホのChromeでアクセスする
 
 一度公開してしまえば、以降はそのURLにアクセスするだけで使えます。
-
-### 方法B：自宅のWi-Fi内でPCから直接アクセスする（簡易確認用）
-
-開発中の動作確認など、公開まではしたくない場合の方法です。ただし `localhost` 以外のIPアドレスはブラウザ上「安全なコンテキスト」として扱われないため、**Service Worker（オフライン起動）は動作しません**。画面の見た目や入力機能の確認用と割り切ってください。
-
-1. PCでこのフォルダに移動し、簡易サーバーを起動する
-
-   ```bash
-   # Python がインストールされている場合
-   python -m http.server 8000
-   ```
-
-2. PCとスマホを同じWi-Fiに接続する
-3. PCのIPアドレスを確認する（Windowsなら `ipconfig` の「IPv4アドレス」）
-4. スマホのChromeで `http://PCのIPアドレス:8000/index.html` にアクセスする
 
 ---
 
