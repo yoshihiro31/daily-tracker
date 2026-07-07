@@ -1,0 +1,26 @@
+{
+  "name": "夜飯3点チェック",
+  "short_name": "夜飯チェック",
+  "description": "平日夜の外食・コンビニ・テイクアウトで崩れすぎないように、最低限の行動チェックと体重推移だけを管理するPWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6ecdc",
+  "theme_color": "#f6ecdc",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

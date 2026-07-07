@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6ecdc">
+<title>夜飯3点チェック</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn" id="tabBtnRecord" role="tab" aria-selected="true">記録</button>
+    <button class="tab-btn" id="tabBtnLog" role="tab" aria-selected="false">ログ</button>
+  </nav>
+
+  <!-- 記録タブ -->
+  <section id="tabRecord" class="tab-panel" role="tabpanel">
+    <header class="record-header">
+      <div class="record-header-titles">
+        <p class="record-date" id="recordDate">----/--/--（-）</p>
+      </div>
+      <div class="record-header-actions">
+        <button class="icon-btn" id="btnOpenDatePicker" title="日付を選ぶ" aria-label="日付を選ぶ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+            <line x1="3.5" y1="9.5" x2="20.5" y2="9.5"></line>
+            <line x1="7.5" y1="3" x2="7.5" y2="6.5"></line>
+            <line x1="16.5" y1="3" x2="16.5" y2="6.5"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <p class="back-today-wrap" id="backTodayWrap" hidden>
+      <button class="link-btn" id="btnBackToday">今日に戻る</button>
+    </p>
+
+    <div class="check-group">
+      <label class="check-row">
+        <input type="checkbox" id="chkNoLargeServing">
+        <span>大盛りなし</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="chkSweetLimit">
+        <span>甘いもの1個まで</span>
+      </label>
+    </div>
+
+    <div class="addon-block">
+      <div class="addon-row">
+        <label class="check-row addon-item">
+          <input type="checkbox" id="chkSoup">
+          <span>汁物</span>
+        </label>
+        <label class="check-row addon-item">
+          <input type="checkbox" id="chkSideDish">
+          <span>小鉢</span>
+        </label>
+        <label class="check-row addon-item">
+          <input type="checkbox" id="chkSalad">
+          <span>サラダ</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="weight-block">
+      <label for="inputWeight" class="weight-label">体重</label>
+      <div class="weight-input-wrap">
+        <input type="number" id="inputWeight" inputmode="decimal" step="0.1" placeholder="--.-">
+        <span class="weight-unit">kg</span>
+      </div>
+    </div>
+
+    <div class="score-block">
+      <p class="score-label">今日のスコア</p>
+      <p class="score-value"><span id="scoreValue">0</span> / 3</p>
+      <p class="score-judgement" id="scoreJudgement">判定：事故</p>
+    </div>
+
+    <p class="save-toast" id="saveToast" hidden>保存済み</p>
+  </section>
+
+  <!-- ログタブ -->
+  <section id="tabLog" class="tab-panel" role="tabpanel" hidden>
+    <div class="summary-row">
+      <div class="summary-item">
+        <p class="summary-label">7日移動平均</p>
+        <p class="summary-value" id="summaryMovingAvg">--.- kg</p>
+      </div>
+    </div>
+
+    <div class="period-switch" id="periodSwitch">
+      <button class="period-btn" data-period="1m">1か月</button>
+      <button class="period-btn" data-period="3m">3か月</button>
+      <button class="period-btn" data-period="6m">6か月</button>
+      <button class="period-btn" data-period="1y">1年</button>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="weightChart"></canvas>
+      <p class="chart-empty" id="chartEmpty" hidden>体重データがまだありません</p>
+    </div>
+
+    <div class="baseline-row">
+      <span id="baselineCaption">基準日：未設定</span>
+      <button class="link-btn" id="btnChangeBaseline">基準日を変更</button>
+    </div>
+
+    <div class="history-block">
+      <button class="toggle-heading" id="toggleHistory" aria-expanded="false" aria-controls="historyList">
+        <span class="toggle-caret" aria-hidden="true">▶</span>
+        <span>過去ログ</span>
+      </button>
+      <div class="history-list" id="historyList" hidden>
+        <p class="history-empty" id="historyEmpty">記録がありません</p>
+      </div>
+    </div>
+
+    <div class="data-manage-block">
+      <button class="toggle-heading" id="toggleDataManage" aria-expanded="false" aria-controls="dataManageContent">
+        <span class="toggle-caret" aria-hidden="true">▶</span>
+        <span>データ管理</span>
+      </button>
+      <div class="data-manage-content" id="dataManageContent" hidden>
+        <button class="secondary-btn" id="btnBackup">バックアップを作成</button>
+        <button class="secondary-btn" id="btnRestore">バックアップを読み込む</button>
+        <input type="file" id="fileRestore" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 日付選択モーダル（月表示・グリッド形式カレンダー） -->
+<div class="modal-overlay" id="datePickerOverlay" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2>日付を選ぶ</h2>
+      <button class="icon-btn" id="btnCloseDatePicker" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" id="dateCalPrev" aria-label="前月">‹</button>
+        <span class="cal-month-label" id="dateCalMonthLabel"></span>
+        <button class="cal-nav-btn" id="dateCalNext" aria-label="翌月">›</button>
+      </div>
+      <div class="cal-weekday-row">
+        <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+      </div>
+      <div class="cal-grid" id="dateCalGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 基準日選択モーダル（同じカレンダーコンポーネントを流用） -->
+<div class="modal-overlay" id="baselinePickerOverlay" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2>基準日を選ぶ</h2>
+      <button class="icon-btn" id="btnCloseBaselinePicker" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" id="baselineCalPrev" aria-label="前月">‹</button>
+        <span class="cal-month-label" id="baselineCalMonthLabel"></span>
+        <button class="cal-nav-btn" id="baselineCalNext" aria-label="翌月">›</button>
+      </div>
+      <div class="cal-weekday-row">
+        <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+      </div>
+      <div class="cal-grid" id="baselineCalGrid"></div>
+      <p class="cal-empty-note" id="baselineCalEmptyNote" hidden>体重が記録されている日付がありません</p>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
