@@ -18,15 +18,8 @@
 
 ## セットアップ方法（スマホ）
 
-このアプリはサーバー不要のHTML/CSS/JavaScriptのみで作られていますが、**ホーム画面への追加やオフライン起動（Service Worker）を正しく動かすには、HTTPS（または `localhost`）経由でアクセスする必要があります**。以下のいずれかの方法でスマホからアクセスしてください。
-
-### 無料の静的ホスティングサービス
-
-1. このフォルダ一式（`index.html`、`style.css`、`app.js`、`manifest.json`、`service-worker.js`、`icons/`）を GitHub リポジトリにアップロードする
-2. [GitHub Pages](https://pages.github.com/) や [Netlify](https://www.netlify.com/)、[Vercel](https://vercel.com/) などの無料ホスティングサービスでそのリポジトリを公開する
-3. 発行されたHTTPS URL（例：`https://ユーザー名.github.io/リポジトリ名/`）にスマホのChromeでアクセスする
-
-一度公開してしまえば、以降はそのURLにアクセスするだけで使えます。
+このアプリはサーバー不要のHTML/CSS/JavaScriptのみで作られていますが、**ホーム画面への追加やオフライン起動（Service Worker）を正しく動かすには、HTTPS（または `localhost`）経由でアクセスする必要があります**
+HTTPS URL（例：`https://yoshihiro31.github.io/daily-tracker`）にスマホのChromeでアクセスする
 
 ---
 
